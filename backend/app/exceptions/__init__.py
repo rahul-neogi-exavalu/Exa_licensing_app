@@ -6,6 +6,7 @@ from app.exceptions.errors import (
     InvalidSessionError,
     InvalidPlanError,
     InvalidProductError,
+    LicenseNotFoundError,
 )
 
 __all__ = [
@@ -16,4 +17,5 @@ __all__ = [
     "InvalidSessionError",
     "InvalidPlanError",
     "InvalidProductError",
+    "LicenseNotFoundError",
 ]

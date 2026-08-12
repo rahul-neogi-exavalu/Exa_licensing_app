@@ -151,3 +151,24 @@ export function createLicense(payload: BuyPlanPayload) {
     body: JSON.stringify(payload),
   });
 }
+
+export function getMyLicenses(headers?: HeadersInit) {
+  return request<License[]>("/api/licenses/me", { method: "GET", cache: "no-store", headers });
+}
+
+export interface UpgradeLicensePayload {
+  existing_license_key: string;
+  new_plan_id: string;
+}
+
+export interface UpgradeLicenseResponse {
+  message: string;
+  license: License;
+}
+
+export function upgradeLicense(payload: UpgradeLicensePayload) {
+  return request<UpgradeLicenseResponse>("/api/licenses/upgrade", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}

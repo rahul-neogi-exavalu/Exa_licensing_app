@@ -46,3 +46,13 @@ class LicenseRead(BaseModel):
 class BuyPlanResponse(BaseModel):
     message: str
     license: LicenseRead
+
+
+class UpgradeLicenseRequest(BaseModel):
+    existing_license_key: str = Field(..., min_length=1)
+    new_plan_id: uuid.UUID
+
+
+class UpgradeLicenseResponse(BaseModel):
+    message: str
+    license: LicenseRead

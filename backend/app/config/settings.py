@@ -10,7 +10,6 @@ class Settings(BaseSettings):
     frontend_url: str = "http://localhost:3000"
     environment: str = "development"
     session_ttl_hours: int = 24
-    license_validity_days: int = 365
 
 
 @lru_cache

@@ -11,6 +11,7 @@ export interface PricingTier {
   features: string[];
   ctaLabel: string;
   popular?: boolean;
+  current?: boolean;
 }
 
 interface PricingCardProps {
@@ -19,8 +20,7 @@ interface PricingCardProps {
 }
 
 export function PricingCard({ tier, onSelect }: PricingCardProps) {
-  const { name, description, badge, price, period, features, ctaLabel, popular } = tier;
-  const initial = name.trim().charAt(0).toUpperCase();
+  const { name, description, badge, price, period, features, ctaLabel, popular, current } = tier;
 
   if (popular) {
     return (
@@ -32,15 +32,15 @@ export function PricingCard({ tier, onSelect }: PricingCardProps) {
             </Badge>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-white/10 text-base font-bold text-white ring-1 ring-white/20">
-              {initial}
-            </span>
-            <div>
-              <h3 className="text-lg font-semibold text-white">{name}</h3>
-              {badge && <p className="text-xs font-medium uppercase tracking-wide text-brand-200">{badge}</p>}
-            </div>
+          <div className="flex items-center gap-2">
+            <h3 className="text-lg font-semibold text-white">{name}</h3>
+            {current && (
+              <Badge variant="onDark" className="text-[0.65rem]">
+                Current plan
+              </Badge>
+            )}
           </div>
+          {badge && <p className="mt-1 text-xs font-medium uppercase tracking-wide text-brand-200">{badge}</p>}
           <p className="mt-3 text-sm leading-relaxed text-white/60">{description}</p>
 
           {price && (
@@ -50,7 +50,14 @@ export function PricingCard({ tier, onSelect }: PricingCardProps) {
             </div>
           )}
 
-          <Button type="button" variant="primary" fullWidth className={price ? "mt-6" : "mt-8"} onClick={onSelect}>
+          <Button
+            type="button"
+            variant="primary"
+            fullWidth
+            className={price ? "mt-6" : "mt-8"}
+            onClick={onSelect}
+            disabled={current}
+          >
             {ctaLabel}
           </Button>
 
@@ -64,15 +71,11 @@ export function PricingCard({ tier, onSelect }: PricingCardProps) {
 
   return (
     <div className="flex flex-col rounded-xl2 border border-ink-200 bg-white p-8 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card hover:border-brand-200">
-      <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-brand-50 text-base font-bold text-brand-600">
-          {initial}
-        </span>
-        <div>
-          <h3 className="text-lg font-semibold text-ink-900">{name}</h3>
-          {badge && <p className="text-xs font-medium uppercase tracking-wide text-brand-500">{badge}</p>}
-        </div>
+      <div className="flex items-center gap-2">
+        <h3 className="text-lg font-semibold text-ink-900">{name}</h3>
+        {current && <Badge variant="brand" className="text-[0.65rem]">Current plan</Badge>}
       </div>
+      {badge && <p className="mt-1 text-xs font-medium uppercase tracking-wide text-brand-500">{badge}</p>}
       <p className="mt-3 text-sm leading-relaxed text-ink-500">{description}</p>
 
       {price && (
@@ -82,7 +85,14 @@ export function PricingCard({ tier, onSelect }: PricingCardProps) {
         </div>
       )}
 
-      <Button type="button" variant="outline" fullWidth className={price ? "mt-6" : "mt-8"} onClick={onSelect}>
+      <Button
+        type="button"
+        variant="outline"
+        fullWidth
+        className={price ? "mt-6" : "mt-8"}
+        onClick={onSelect}
+        disabled={current}
+      >
         {ctaLabel}
       </Button>
 

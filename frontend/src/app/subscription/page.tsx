@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { ApiError, getPlans, getProducts, getSession } from "@/lib/api";
+import { ApiError, getMyLicenses, getPlans, getProducts, getSession } from "@/lib/api";
 import { SubscriptionClient } from "./SubscriptionClient";
 
 export default async function SubscriptionPage() {
@@ -19,10 +19,15 @@ export default async function SubscriptionPage() {
 
   let plans: Awaited<ReturnType<typeof getPlans>> = [];
   let products: Awaited<ReturnType<typeof getProducts>> = [];
+  let licenses: Awaited<ReturnType<typeof getMyLicenses>> = [];
   let loadError: string | null = null;
 
   try {
-    [plans, products] = await Promise.all([getPlans(authHeaders), getProducts(authHeaders)]);
+    [plans, products, licenses] = await Promise.all([
+      getPlans(authHeaders),
+      getProducts(authHeaders),
+      getMyLicenses(authHeaders),
+    ]);
   } catch {
     loadError = "Unable to load subscription data right now. Please try again shortly.";
   }
@@ -33,6 +38,7 @@ export default async function SubscriptionPage() {
       tenantName={sessionData.tenant_name}
       plans={plans}
       products={products}
+      licenses={licenses}
       loadError={loadError}
     />
   );

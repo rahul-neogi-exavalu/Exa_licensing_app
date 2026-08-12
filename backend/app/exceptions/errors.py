@@ -36,3 +36,9 @@ class InvalidProductError(AppError):
     def __init__(self, message: str = "The selected product is not available."):
         self.message = message
         super().__init__(message)
+
+
+class LicenseNotFoundError(AppError):
+    def __init__(self, message: str = "No active license was found for that license key."):
+        self.message = message
+        super().__init__(message)

@@ -71,7 +71,7 @@ export function BuyPlanModal({
       <div className="w-full max-w-md rounded-xl2 border border-ink-100 bg-white p-8 shadow-card">
         <div className="mb-6 flex items-start justify-between">
           <div>
-            <h2 className="text-xl font-bold tracking-tight text-ink-900">Buy plan</h2>
+            <h2 className="text-xl font-bold tracking-tight text-ink-900">Contact Exavalu</h2>
             <p className="mt-1 text-sm text-ink-500">
               {planName} &middot; {productName}
             </p>
@@ -140,7 +140,7 @@ export function BuyPlanModal({
               Cancel
             </Button>
             <Button type="submit" fullWidth size="lg" isLoading={isSubmitting}>
-              {isSubmitting ? "Submitting..." : "Confirm purchase"}
+              {isSubmitting ? "Submitting..." : "Contact sales team"}
             </Button>
           </div>
         </form>

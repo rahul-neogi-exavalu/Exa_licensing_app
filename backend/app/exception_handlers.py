@@ -11,6 +11,7 @@ from app.exceptions.errors import (
     InvalidPlanError,
     InvalidProductError,
     InvalidSessionError,
+    LicenseNotFoundError,
 )
 
 logger = logging.getLogger(__name__)
@@ -42,6 +43,10 @@ def register_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(InvalidProductError)
     async def invalid_product_handler(request: Request, exc: InvalidProductError) -> JSONResponse:
         return JSONResponse(status_code=422, content={"detail": exc.message})
+
+    @app.exception_handler(LicenseNotFoundError)
+    async def license_not_found_handler(request: Request, exc: LicenseNotFoundError) -> JSONResponse:
+        return JSONResponse(status_code=404, content={"detail": exc.message})
 
     @app.exception_handler(SQLAlchemyError)
     async def database_error_handler(request: Request, exc: SQLAlchemyError) -> JSONResponse:
