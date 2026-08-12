@@ -40,3 +40,8 @@ class RegisterResponse(BaseModel):
 class LoginResponse(BaseModel):
     message: str
     user: UserRead
+
+
+class SessionResponse(BaseModel):
+    user: UserRead
+    tenant_name: str

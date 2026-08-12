@@ -15,9 +15,10 @@ export interface PricingTier {
 
 interface PricingCardProps {
   tier: PricingTier;
+  onSelect?: () => void;
 }
 
-export function PricingCard({ tier }: PricingCardProps) {
+export function PricingCard({ tier, onSelect }: PricingCardProps) {
   const { name, description, badge, price, period, features, ctaLabel, popular } = tier;
   const initial = name.trim().charAt(0).toUpperCase();
 
@@ -49,7 +50,7 @@ export function PricingCard({ tier }: PricingCardProps) {
             </div>
           )}
 
-          <Button variant="primary" fullWidth className={price ? "mt-6" : "mt-8"}>
+          <Button type="button" variant="primary" fullWidth className={price ? "mt-6" : "mt-8"} onClick={onSelect}>
             {ctaLabel}
           </Button>
 
@@ -81,7 +82,7 @@ export function PricingCard({ tier }: PricingCardProps) {
         </div>
       )}
 
-      <Button variant="outline" fullWidth className={price ? "mt-6" : "mt-8"}>
+      <Button type="button" variant="outline" fullWidth className={price ? "mt-6" : "mt-8"} onClick={onSelect}>
         {ctaLabel}
       </Button>
 

@@ -8,6 +8,9 @@ from app.exceptions.errors import (
     DuplicateEmailError,
     InactiveUserError,
     InvalidCredentialsError,
+    InvalidPlanError,
+    InvalidProductError,
+    InvalidSessionError,
 )
 
 logger = logging.getLogger(__name__)
@@ -27,6 +30,18 @@ def register_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(InactiveUserError)
     async def inactive_user_handler(request: Request, exc: InactiveUserError) -> JSONResponse:
         return JSONResponse(status_code=403, content={"detail": exc.message})
+
+    @app.exception_handler(InvalidSessionError)
+    async def invalid_session_handler(request: Request, exc: InvalidSessionError) -> JSONResponse:
+        return JSONResponse(status_code=401, content={"detail": exc.message})
+
+    @app.exception_handler(InvalidPlanError)
+    async def invalid_plan_handler(request: Request, exc: InvalidPlanError) -> JSONResponse:
+        return JSONResponse(status_code=422, content={"detail": exc.message})
+
+    @app.exception_handler(InvalidProductError)
+    async def invalid_product_handler(request: Request, exc: InvalidProductError) -> JSONResponse:
+        return JSONResponse(status_code=422, content={"detail": exc.message})
 
     @app.exception_handler(SQLAlchemyError)
     async def database_error_handler(request: Request, exc: SQLAlchemyError) -> JSONResponse:

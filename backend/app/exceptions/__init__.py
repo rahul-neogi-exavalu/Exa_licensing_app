@@ -3,6 +3,9 @@ from app.exceptions.errors import (
     DuplicateEmailError,
     InvalidCredentialsError,
     InactiveUserError,
+    InvalidSessionError,
+    InvalidPlanError,
+    InvalidProductError,
 )
 
 __all__ = [
@@ -10,4 +13,7 @@ __all__ = [
     "DuplicateEmailError",
     "InvalidCredentialsError",
     "InactiveUserError",
+    "InvalidSessionError",
+    "InvalidPlanError",
+    "InvalidProductError",
 ]

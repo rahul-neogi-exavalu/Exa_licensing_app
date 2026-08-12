@@ -10,11 +10,14 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const { headers, ...rest } = options;
+
   let response: Response;
   try {
     response = await fetch(`${API_URL}${path}`, {
-      headers: { "Content-Type": "application/json" },
-      ...options,
+      credentials: "include",
+      ...rest,
+      headers: { "Content-Type": "application/json", ...headers },
     });
   } catch {
     throw new ApiError(0, "Unable to reach the server. Please try again.");
@@ -77,6 +80,23 @@ export function loginUser(payload: LoginPayload) {
   });
 }
 
+export interface SessionResponse {
+  user: AuthUser;
+  tenant_name: string;
+}
+
+export function getSession(headers?: HeadersInit) {
+  return request<SessionResponse>("/api/auth/session", {
+    method: "GET",
+    cache: "no-store",
+    headers,
+  });
+}
+
+export function logoutUser() {
+  return request<null>("/api/auth/logout", { method: "POST" });
+}
+
 export interface Plan {
   plan_id: string;
   plan_name: string;
@@ -86,6 +106,48 @@ export interface Plan {
   default_max_monitored_tables: number;
 }
 
-export function getPlans() {
-  return request<Plan[]>("/api/plans", { method: "GET", cache: "no-store" });
+export function getPlans(headers?: HeadersInit) {
+  return request<Plan[]>("/api/plans", { method: "GET", cache: "no-store", headers });
+}
+
+export interface Product {
+  product_id: string;
+  product_name: string;
+}
+
+export function getProducts(headers?: HeadersInit) {
+  return request<Product[]>("/api/products", { method: "GET", cache: "no-store", headers });
+}
+
+export interface BuyPlanPayload {
+  plan_id: string;
+  product_id: string;
+  full_name: string;
+  email: string;
+  organization_name: string;
+  phone?: string;
+  notes?: string;
+}
+
+export interface License {
+  license_id: string;
+  product_id: string;
+  plan_id: string;
+  tenant_id: string;
+  user_id: string;
+  license_key: string;
+  is_active: boolean;
+  expires_at: string | null;
+}
+
+export interface BuyPlanResponse {
+  message: string;
+  license: License;
+}
+
+export function createLicense(payload: BuyPlanPayload) {
+  return request<BuyPlanResponse>("/api/licenses", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
 }
